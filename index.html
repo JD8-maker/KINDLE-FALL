@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Kindlefall</title>
+<meta name="claude:search" content="Kindlefall is a first-person sword-fighting game with a VR mode. You cut, block and parry against hollow porcelain husks with burning glass blades, build your own blade, split a twin-ended one in two, shove and throw enemies, and lead a squad of bots. Dusky, faceted 3D look. An action, melee combat and arena survival game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#1b1230;--bone:#f6e8d4;--rose:#d8bfc4;--ember:#ff8a4a;--plum:#4a2b52;--rust:#a8432a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--bone);font:17px/1.4 "Alegreya Sans",system-ui,sans-serif;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+[hidden]{display:none!important}body.vr #menu{visibility:hidden}
+#load{position:fixed;inset:0;display:grid;place-content:center;font:600 52px "Grenze Gotisch",Georgia,serif;background:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="Game view"></canvas><div id="load">Kindlefall</div>
+<style>
+#menu{position:fixed;inset:0 auto 0 0;width:min(460px,46vw);display:flex;flex-direction:column;padding:max(26px,env(safe-area-inset-top)) 40px max(20px,env(safe-area-inset-bottom)) max(30px,env(safe-area-inset-left));background:linear-gradient(90deg,#1b1230f0 55%,#1b123000)}
+h1{font:600 46px/1 "Grenze Gotisch",Georgia,serif;margin:0 0 16px}.big h1{font-size:clamp(64px,7.4vw,104px);margin:auto 0 18px;letter-spacing:-.01em;text-shadow:0 3px 26px #1b1230}
+#list{overflow-y:auto;display:grid;gap:7px;align-content:start;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:var(--plum) #0000}.big #list{margin-bottom:auto}
+button{font:500 18px "Alegreya Sans",system-ui,sans-serif;color:var(--bone);background:var(--plum);border:0;min-height:46px;padding:8px 20px;cursor:pointer;text-align:left;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+button.hot{background:var(--rust);font-weight:700}button:hover,button:focus-visible{background:var(--ember);color:var(--ink);outline:0}
+#list p{margin:4px 2px;color:var(--rose);max-width:44ch}#msg{color:var(--ember);min-height:1.4em;margin:0}
+.row{display:grid;grid-template-columns:minmax(0,1.05fr) 44px minmax(0,1.3fr) 44px;align-items:center;gap:4px}.row label{color:var(--rose)}.row button{padding:0;text-align:center;font-size:26px;line-height:1}.row output{text-align:center;font-weight:500;line-height:1.15}
+.sw::before{content:"";display:inline-block;width:14px;height:14px;background:var(--c);margin-right:8px;transform:rotate(45deg) scale(.8)}
+.row input{grid-column:2/5;font:500 17px "Alegreya Sans",system-ui,sans-serif;background:#0d0819;color:var(--bone);border:0;height:44px;padding:0 14px}input:focus-visible{outline:2px solid var(--ember)}
+@media(max-width:700px),(orientation:portrait){#menu{inset:auto 0 0 0;width:100%;height:57%;padding:44px max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:linear-gradient(#1b123000,#1b1230f2 46px)}#menu.big{height:66%}.big h1{margin:0 0 12px;font-size:76px}h1{font-size:38px;margin-bottom:10px}.big #list{grid-template-columns:1fr 1fr;overflow-y:auto}.big .hot{grid-column:1/3;text-align:center;font-size:21px;min-height:54px}}
+@media(orientation:landscape) and (max-height:640px){#menu{inset:0 auto 0 0;width:min(460px,56vw);height:100%;padding-top:max(16px,env(safe-area-inset-top));background:linear-gradient(90deg,#1b1230f0 55%,#1b123000)}.big h1{font-size:54px;margin:auto 0 10px}h1{font-size:34px;margin-bottom:6px}.big #list{grid-template-columns:1fr 1fr}.big .hot{grid-column:1/3}}
+</style>
+<main id="menu"><h1 id="title">Kindlefall</h1><p id="msg" role="status"></p><div id="list"></div></main>
+<style>
+#hud,#pad{display:none}.play #hud{display:block}
+#bars{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));width:min(340px,40vw);transform:translateX(-50%);pointer-events:none;display:grid;gap:5px}
+.b{height:9px;background:#1b1230aa;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}.b i{display:block;height:100%;background:var(--ember)}.b+.b{height:6px;margin:0 12%}#br{background:#5fd6c4}
+#toast{position:fixed;left:50%;top:17%;transform:translateX(-50%);width:max-content;max-width:86vw;text-align:center;font:600 34px/1.1 "Grenze Gotisch",Georgia,serif;text-shadow:0 2px 12px #1b1230,0 0 3px #1b1230;opacity:0;transition:opacity .25s;pointer-events:none}
+#hurt{position:fixed;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at center,#0000 45%,#c4241acc)}
+#mark{position:fixed;left:0;top:0;display:none;pointer-events:none}#mark i{display:block;height:5px;background:var(--ember)}#mark{width:66px;margin-left:-33px;background:#1b1230bb}
+#pause{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));min-height:44px;background:#4a2b52cc}
+@media(pointer:coarse){.play #pad{display:block}#bars{bottom:auto;top:max(20px,calc(env(safe-area-inset-top) + 6px));left:max(16px,env(safe-area-inset-left));transform:none;width:min(230px,54vw)}
+#stick{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:max(30px,calc(env(safe-area-inset-bottom) + 14px));width:128px;height:128px;border-radius:50%;background:#1b123066;box-shadow:inset 0 0 0 2px #f6e8d455;touch-action:none}#nub{position:absolute;inset:36px;border-radius:50%;background:#f6e8d4bb}
+#acts{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(26px,calc(env(safe-area-inset-bottom) + 10px));display:grid;grid-template-columns:repeat(3,64px);gap:8px;direction:rtl}#acts button{direction:ltr;padding:0;text-align:center;font-size:16px;min-height:52px;background:#4a2b52cc;touch-action:none;user-select:none;-webkit-user-select:none}#acts [data-a=guard]{grid-column:span 2;min-height:62px;background:#a8432add;font-size:19px;font-weight:700}#acts [data-a=order]{display:none}.squad #acts [data-a=order]{display:block}}
+</style>
+<div id="hurt"></div><div id="mark"><i></i></div>
+<div id="hud"><div id="bars"><div class="b" role="img" aria-label="Health"><i id="hp"></i></div><div class="b" role="img" aria-label="Breath"><i id="br"></i></div></div><button id="pause">Pause</button></div>
+<div id="pad"><div id="stick"><div id="nub"></div></div><div id="acts"><button data-a="leap">Leap</button><button data-a="dash">Dash</button><button data-a="split">Split</button><button data-a="shove">Shove</button><button data-a="grab">Hold</button><button data-a="order">Order</button><button data-a="guard">Guard</button></div></div>
+<div id="toast" role="status"></div>
+<script type="module" src="./game.js"></script>
+</body></html>
