@@ -47,6 +47,72 @@ export const PARTS={
     else if(k==='lantern'){for(let i=0;i<4;i++){const a=i/4*Math.PI*2;g.at(Math.cos(a)*.017,-.026,Math.sin(a)*.017).box(.006,.05,.006,f.b)}g.at(0,-.054,0).lathe([[0,-.012],[.024,0],[.018,.006]],6,f.a)}
     else if(k==='hoop')g.at(0,-.03,0).ring(.024,.0055,0,Math.PI*2,10,f.b);
     else g.at(0,-.018,0).lathe([[0,-.02],[.026,-.014],[.026,.012],[.015,.018]],4,f.b)}};
+
+
+// ---------- modular hilts: 10 slots, 20 variants each, built from parameters ----------
+const SH={ // each shape draws one part around the y axis; s = {w,h,n,alt}
+ emitter:[(g,f,s)=>g.lathe([[.017*s.w,0],[.022*s.w,.012*s.h],[.026*s.w,.03*s.h],[.019*s.w,.034*s.h]],s.n,f.a),
+  (g,f,s)=>{g.lathe([[.017*s.w,0],[.02*s.w,.02*s.h],[.031*s.w,.036*s.h],[.028*s.w,.04*s.h]],s.n,f.b);if(s.alt)g.at(0,.03*s.h,0).ring(.03*s.w,.003,0,6.283,12,f.a)},
+  (g,f,s)=>{g.lathe([[.018*s.w,0],[.02*s.w,.03*s.h]],s.n,f.a);g.at(.012*s.w,.02*s.h,0,0,0,-.35).kite(.03*s.h,.008,.006,f.b);g.at(),0},
+  (g,f,s)=>{g.lathe([[.017*s.w,0],[.024*s.w,.008*s.h],[.021*s.w,.026*s.h]],s.n,f.a);for(let i=0;i<(s.alt?6:3);i++){const a=i/(s.alt?6:3)*6.283;g.at(Math.cos(a)*.02*s.w,.026*s.h,Math.sin(a)*.02*s.w,Math.PI,0,0).kite(-.018*s.h,.005,.005,f.b)}g.at()},
+  (g,f,s)=>{g.lathe([[.017*s.w,0],[.017*s.w,.012*s.h],[.026*s.w,.016*s.h],[.026*s.w,.022*s.h],[.019*s.w,.03*s.h]],s.n,f.b)}],
+ switch:[(g,f,s)=>g.at(.019,0,0).box(.008*s.w,.016*s.h,.01,f.b),(g,f,s)=>g.at(.02,0,0).gem(.006*s.w,s.alt?'#c43a2a':f.b),(g,f,s)=>{for(let i=0;i<(s.alt?3:2);i++)g.at(.019,(i-.5)*.01*s.h,0).box(.006,.006*s.h,.008*s.w,f.b)},
+  (g,f,s)=>g.at(.02,0,0,0,0,Math.PI/2).lathe([[0,-.004],[.005*s.w,-.004],[.005*s.w,.004],[0,.006]],6,f.b),(g,f,s)=>g.at(.019,0,0).box(.005,.024*s.h,.006*s.w,f.a)],
+ grip:[(g,f,s,L)=>{g.lathe([[.015*s.w,-L/2],[.015*s.w,L/2]],s.n,f.b);for(let i=0;i<6;i++)g.at(0,-L/2+(i+.5)*L/6,0).lathe([[.015*s.w,-.008],[.0195*s.w,-.004],[.0195*s.w,.004],[.015*s.w,.008]],s.n,f.a)},
+  (g,f,s,L)=>{for(let i=0;i<7;i++)g.at(0,-L/2+(i+.5)*L/7,0,.25*(s.alt?-1:1),i*.6,0).lathe([[.014*s.w,-L/15],[.0185*s.w,0],[.014*s.w,L/15]],s.n,i%2?f.b:f.a)},
+  (g,f,s,L)=>g.lathe([[.018*s.w,-L/2],[.0195*s.w,0],[.018*s.w,L/2]],s.n,f.a,{vary:.2}),
+  (g,f,s,L)=>{for(let i=0;i<4;i++)g.at(0,-L/2+(i+.5)*L/4,0,0,i*.8).lathe([[.013*s.w,-L/8],[.021*s.w,-L/20],[.013*s.w,0],[.02*s.w,L/18],[.013*s.w,L/8]],s.n,f.a)},
+  (g,f,s,L)=>{g.lathe([[.016*s.w,-L/2],[.016*s.w,L/2]],s.n,f.a);for(let i=0;i<(s.alt?4:3);i++){const a=i/(s.alt?4:3)*6.283;g.at(Math.cos(a)*.016*s.w,0,Math.sin(a)*.016*s.w).box(.005,L*.9,.005,f.b)}}],
+ sleeve:[(g,f,s)=>g.lathe([[.019*s.w,0],[.021*s.w,.004],[.021*s.w,.03*s.h],[.019*s.w,.034*s.h]],s.n,f.b),
+  (g,f,s)=>{for(let i=0;i<4;i++){const a=i/4*6.283+.4;g.at(Math.cos(a)*.017*s.w,.017*s.h,Math.sin(a)*.017*s.w).box(.007,.034*s.h,.007,f.b)}},
+  (g,f,s)=>{g.lathe([[.02*s.w,0],[.02*s.w,.008]],s.n,f.b);g.at(0,.026*s.h,0).lathe([[.02*s.w,0],[.02*s.w,.008]],s.n,f.b)},
+  (g,f,s)=>g.lathe([[.018*s.w,0],[.024*s.w,.017*s.h],[.018*s.w,.034*s.h]],s.n,f.b,{vary:.25}),
+  (g,f,s)=>{for(let i=0;i<3;i++)g.at(0,.006+i*.011*s.h,0).ring(.019*s.w,.003,0,6.283*(s.alt?.7:1),12,f.b)}],
+ pommel:[(g,f,s)=>g.lathe([[.02*s.w,0],[.024*s.w,-.012*s.h],[0,-.075*s.h]],s.n,f.b),
+  (g,f,s)=>{for(let i=0;i<4;i++){const a=i/4*6.283;g.at(Math.cos(a)*.017*s.w,-.026*s.h,Math.sin(a)*.017*s.w).box(.006,.05*s.h,.006,f.b)}g.at(0,-.054*s.h,0).lathe([[0,-.012],[.024*s.w,0],[.018*s.w,.006]],s.n,f.a)},
+  (g,f,s)=>g.at(0,-.03*s.h,0).ring(.024*s.w,.0055,0,6.283*(s.alt?.8:1),10,f.b),
+  (g,f,s)=>g.at(0,-.018*s.h,0).lathe([[0,-.02*s.h],[.026*s.w,-.014*s.h],[.026*s.w,.012],[.015*s.w,.018]],s.n,f.b),
+  (g,f,s)=>{g.lathe([[.017*s.w,0],[.02*s.w,-.01*s.h],[.012*s.w,-.03*s.h],[0,-.034*s.h]],s.n,f.a);g.at(0,-.036*s.h,0).gem(.009*s.w,f.b)}],
+ coupler:[(g,f,s)=>g.lathe([[.019*s.w,0],[.023*s.w,-.006],[.023*s.w,-.024*s.h],[.019*s.w,-.03*s.h]],s.n,f.a),
+  (g,f,s)=>{g.lathe([[.018*s.w,0],[.018*s.w,-.03*s.h]],s.n,f.b);g.at(0,-.015*s.h,0).ring(.024*s.w,.004,0,6.283,12,f.a)},
+  (g,f,s)=>{for(let i=0;i<3;i++){const a=i/3*6.283;g.at(Math.cos(a)*.017*s.w,-.015*s.h,Math.sin(a)*.017*s.w).box(.008,.03*s.h,.008,f.a)}},
+  (g,f,s)=>g.lathe([[.019*s.w,0],[.026*s.w,-.015*s.h],[.019*s.w,-.03*s.h]],s.n,f.b,{vary:.25}),
+  (g,f,s)=>{g.lathe([[.017*s.w,0],[.017*s.w,-.03*s.h]],s.n,f.a);for(const y of[-.006,-.024])g.at(0,y*s.h,0).lathe([[.017*s.w,-.003],[.023*s.w,0],[.017*s.w,.003]],s.n,f.b)}],
+ guard:[()=>{},(g,f,s)=>g.at(0,.03,0).ring(.052*s.w,.007,-Math.PI*.38,Math.PI*1.38,14,f.b,.5),
+  (g,f,s)=>{for(let i=0;i<3;i++){const a=i/3*6.283;g.at(Math.cos(a)*.022,-.005,Math.sin(a)*.022,Math.PI+Math.sin(a)*-.45,0,Math.cos(a)*.45).kite(.085*s.h,.011*s.w,.011,f.b)}},
+  (g,f,s)=>{for(const k of[-1,1])g.at(k*.012,0,0,Math.PI,0,k*.75).kite(.095*s.h,.014*s.w,.01,f.b)},
+  (g,f,s)=>{for(const k of[-1,1])g.at(k*.022,.012,0,0,0,k*-1.35).kite(.06*s.h,.013*s.w,.01,f.b)}],
+ vane:[()=>{},(g,f,s)=>{for(const k of[-1,1])g.at(k*.02,.0,0,0,0,k*-.25).kite(.05*s.h,.007*s.w,.006,f.b)},(g,f,s)=>g.at(.021,-.01,0,0,0,-.15).kite(.07*s.h,.009*s.w,.006,f.a),
+  (g,f,s)=>{for(let i=0;i<4;i++){const a=i/4*6.283;g.at(Math.cos(a)*.02,-.01,Math.sin(a)*.02,Math.sin(a)*.3,0,-Math.cos(a)*.3).kite(.04*s.h,.006*s.w,.005,f.b)}},
+  (g,f,s)=>{for(const k of[-1,1])g.at(k*.021,.004,0,0,0,k*-2.2).kite(.04*s.h,.01*s.w,.006,f.b)}],
+ accent:[()=>{},(g,f,s,L)=>{for(let i=0;i<5;i++)g.at(0,-L*.35+i*L*.17,.017*s.w).gem(.003*s.w,f.a)},(g,f,s,L)=>g.at(0,0,.017*s.w).box(.004,L*.7,.003*s.w,f.b),
+  (g,f,s,L)=>{for(const k of[-1,1])g.at(k*.017*s.w,0,0).box(.003,L*.8,.004*s.w,f.a)},(g,f,s,L)=>{for(let i=0;i<3;i++)g.at(0,-L*.3+i*L*.3,0,0,i,0).ring(.02*s.w,.0022,0,3.4,8,f.a)}],
+ ring:[()=>{},(g,f,s,L)=>{for(const y of[-L/2+.004,L/2-.004])g.at(0,y,0).lathe([[.017*s.w,-.003],[.022*s.w,0],[.017*s.w,.003]],s.n,f.b)},(g,f,s,L)=>g.at(0,0,0).lathe([[.017*s.w,-.006],[.023*s.w,0],[.017*s.w,.006]],s.n,f.a),
+  (g,f,s,L)=>{for(let i=0;i<3;i++)g.at(0,L/2-.006-i*.008,0).lathe([[.017*s.w,-.002],[.021*s.w,0],[.017*s.w,.002]],s.n,f.b)},(g,f,s,L)=>g.at(0,-L/2+.006,0).ring(.021*s.w,.0035,0,6.283,12,f.b)]};
+const SHAPE_N={emitter:['Crown','Flare','Hooded','Prong','Stepped'],switch:['Slider','Stud','Twin keys','Dial','Bar'],grip:['Ribbed','Cord wrap','Hex bar','Knuckle bone','Strapped'],sleeve:['Window','Cage','Split band','Bulb','Coiled'],pommel:['Spike','Lantern','Hoop','Weight','Jewel'],coupler:['Barrel','Collar','Tri-strut','Knot','Banded'],guard:['None','Open ring','Claws','Fork','Wings'],vane:['None','Twin fins','Single fin','Quad fins','Hooks'],accent:['None','Studs','Spine','Rails','Wire'],ring:['None','End caps','Mid band','Triple band','Loop']};
+const PROP=[{n:'',w:1,h:1,n2:7,alt:0},{n:'slim',w:.85,h:1.1,n2:6,alt:0},{n:'stout',w:1.18,h:.9,n2:8,alt:0},{n:'notched',w:1,h:1.15,n2:5,alt:1}];
+export const SLOTS=Object.keys(SH),SLOT_N={emitter:'Emitter',switch:'Switch',grip:'Grip',sleeve:'Sleeve',pommel:'Pommel',coupler:'Coupler',guard:'Guard',vane:'Vanes',accent:'Accent',ring:'Rings'};
+export const partName=(slot,i)=>{const sh=i%5,p=PROP[Math.floor(i/5)%4],b=SHAPE_N[slot][sh];return sh===0&&SH[slot][0].length===0?(p.n?`None`:'None'):b+(p.n?', '+p.n:'')};
+// "None" only once: variants 5,10,15 of an optional slot get a plain ring instead
+function drawPart(g,slot,i,f,L){const sh=i%5,p=PROP[Math.floor(i/5)%4];const fn=SH[slot][sh===0&&i>0&&SH[slot][0].length===0?1:sh];fn(g,f,{w:p.w,h:p.h,n:p.n2,alt:p.alt},L)}
+export const PARTS_N=n=>{const o=[];for(let i=0;i<20;i++)o.push(i);return o};
+export const partLabel=(slot,i)=>{const sh=i%5,p=PROP[Math.floor(i/5)%4];if(SH[slot][0].length===0&&sh===0)return i===0?'None':SHAPE_N[slot][1]+', '+['','slim','stout','notched'][Math.floor(i/5)]+' II';return SHAPE_N[slot][sh]+(p.n?', '+p.n:'')};
+export const DEF_PARTS={emitter:0,switch:0,grip:1,sleeve:0,pommel:1,coupler:0,guard:1,vane:0,accent:0,ring:1};
+const OLD={grip:{ribbed:0,wrapped:1,hex:2,bone:3},guard:{halo:1,claw:2,fork:3,none:0},pommel:{spike:0,lantern:1,hoop:2,block:3}};
+export const partsOf=d=>d.parts||{...DEF_PARTS,grip:OLD.grip[d.grip]??1,guard:OLD.guard[d.guard]??1,pommel:OLD.pommel[d.pommel]??1};
+// ---------- crystals: 20 families x 10 cuts = 200 ----------
+export const FAMILIES=['Ember','Amber','Gold','Citrine','Lime','Moss','Jade','Lagoon','Ice','Sky','Cobalt','Ink','Violet','Dusk','Orchid','Magenta','Rose','Ruby','Blood','Frost'];
+export const CUTS=['Pale','Soft','Clear','Bright','Vivid','Rich','Deep','Smoky','Fire-cut','Void-cut'];
+const FH=[20,36,48,58,85,105,150,176,188,200,218,232,262,272,290,308,334,350,0,210];
+export function crystal(i){i=((i%200)+200)%200;const f=Math.floor(i/10),c=i%10,h=FH[f]/360,fro=f===19;const S=[.45,.6,.8,.95,1,.95,.9,.35,1,.75][c]*(fro?.18:1),Lt=[.82,.72,.62,.56,.52,.42,.34,.42,.6,.24][c];return new T.Color().setHSL(h,S,f===18?Lt*.8:Lt).getStyle()}
+export const crystalName=i=>`${CUTS[i%10]} ${FAMILIES[Math.floor(i/10)]}`;
+export const nearestCrystal=hex=>{const a=new T.Color(hex);let b=0,bd=9;for(let i=0;i<200;i++){const c=new T.Color(crystal(i)),d=(a.r-c.r)**2+(a.g-c.g)**2+(a.b-c.b)**2;if(d<bd){bd=d;b=i}}return b};
+export function buildHilt(d,col){const f=FINISH[d.finish]||FINISH.bone,P=partsOf(d),L=d.form==='short'?.13:d.form==='broad'?.22:.17,G=new T.Group(),top=L/2,add=(slot,y)=>{const g=new Geo();drawPart(g,slot,P[slot]||0,f,L);if(!g.p.length)return;const m=new T.Mesh(g.build(),shellMat);m.position.y=y;G.add(m)};
+  add('grip',-.017);add('accent',-.017);add('ring',-.017);add('sleeve',top-.034);add('switch',top-.017);add('emitter',top);add('guard',top+.012);add('vane',top+.02);add('pommel',-L/2-.017);
+  const cr=new T.Mesh(new Geo().gem(.009,'#fff',1.6).build(),glowMat(col,1,false));cr.position.y=top-.017;G.add(cr);
+  const cp=new Geo();drawPart(cp,'coupler',P.coupler||0,f,L);const cm=new T.Mesh(cp.build(),shellMat);cm.position.y=-L/2-.017;cm.visible=false;G.add(cm);
+  return{G,L:L+.034,top:top+.035,coupler:cm}}
+
 // The blade is a flat slab of notched, burning glass with a dark spine.
 export function shardGeo(len,w,curve=0,grow=0){const N=9,k=[],prof=[.62,.95,.8,1,.84,.96,.72,.78,.5,0];
   for(let i=0;i<=N;i++){const t=i/N,x=curve*t*t,h=w*prof[i]*.5+(i<N?grow:0);k.push([t*len+(i===N?grow*2:0),x,h,h*(.55+.25*((i*3)%2))])}
@@ -56,18 +122,16 @@ export function shardGeo(len,w,curve=0,grow=0){const N=9,k=[],prof=[.62,.95,.8,1
       push(L0,m0,m1,s);push(L0,m1,L1,s*.9);push(m0,R0,R1,s*.7);push(m0,R1,m1,s*.62)}}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));return g}
 export function makeBlade(d,which,lenMul=1){ // origin in the fist, +y toward the tip
-  const f=FINISH[d.finish]||FINISH.bone,col=which?d.colB:d.colA,L=d.form==='short'?.13:d.form==='broad'?.22:.17,G=new T.Group(),g=new Geo();
-  PARTS.grip(g,d.grip,f,L);let h=new Geo();PARTS.guard(h,d.guard,f);let q=new Geo();PARTS.pommel(q,d.pommel,f);
-  const add=(x,y)=>{const m=new T.Mesh(x.build(),shellMat);m.position.y=y;G.add(m);return m};add(g,0);add(h,L/2);add(q,-L/2);
-  const len=d.len*lenMul,w=.075*d.wid*(d.form==='broad'?1.75:1),cv=d.form==='curved'?-.2*len:0,B=new T.Group();B.position.y=L/2+.02;
+  const col=d.cA!=null?crystal(which?d.cB:d.cA):which?d.colB:d.colA,H=buildHilt(d,col),G=H.G,L=H.L;
+  const len=d.len*lenMul,w=.075*d.wid*(d.form==='broad'?1.75:1),cv=d.form==='curved'?-.2*len:0,B=new T.Group();B.position.y=H.top;
   const core=new T.Mesh(shardGeo(len,w,cv),glowMat(col,.94,false)),hot=new T.Mesh(shardGeo(len*.985,w*.42,cv),glowMat('#fff3dc',.5)),a1=new T.Mesh(shardGeo(len,w,cv,.012),glowMat(col,.3*d.glow)),a2=new T.Mesh(shardGeo(len,w,cv,.035),glowMat(col,.12*d.glow));
-  B.add(core,hot,a1,a2);G.add(B);const s=halo(col,.3,.5*d.glow);s.position.y=L/2+.03;G.add(s);
-  return{obj:G,shard:B,spark:s,len,base:L/2+.02,curve:cv,col,hilt:L}}
+  B.add(core,hot,a1,a2);G.add(B);const s=halo(col,.3,.5*d.glow);s.position.y=H.top;G.add(s);
+  return{obj:G,shard:B,spark:s,len,base:H.top,curve:cv,col,hilt:L+.034,coupler:H.coupler}}
 
-export const HEADS={ring:'Broken ring',tines:'Tines',disc:'Split disc',cage:'Cage'};
-export const SHELLS={bone:'#e9dcc8',plum:'#6a3850',slate:'#56647a',moss:'#6c7a4c',coal:'#3a3340',clay:'#b56a4a',salt:'#f3f1ee'};
+export const HEADS={ring:'Broken ring',tines:'Tines',disc:'Split disc',cage:'Cage',horns:'Horn crown'};
+export const SHELLS={bone:'#e9dcc8',plum:'#6a3850',slate:'#56647a',moss:'#6c7a4c',coal:'#3a3340',clay:'#b56a4a',salt:'#f3f1ee',char:'#2a1d22',crimson:'#7a1622'};
 // A husk: hollow porcelain, no legs, no face. A loose ember floats where the head should be.
-export function makeHusk({kind='duelist',shell='#e9dcc8',ember='#ff7a2e',head='ring',trim}){
+export function makeHusk({kind='duelist',shell='#e9dcc8',ember='#ff7a2e',head='ring',trim,wear}){
   const R=new T.Group(),body=new T.Group();R.add(body);trim=trim||new T.Color(shell).multiplyScalar(.42).getStyle();const S=kind==='brute'?1.32:1;body.scale.setScalar(S);
   const m=(g,p=body,mat=shellMat)=>{const o=new T.Mesh(g.build(),mat);o.castShadow=true;p.add(o);return o};
   let g=new Geo();const fat=kind==='brute'?1.25:kind==='caster'?.85:1;
@@ -83,13 +147,14 @@ export function makeHusk({kind='duelist',shell='#e9dcc8',ember='#ff7a2e',head='r
   if(head==='ring'){g.ring(.135,.017,Math.PI*.62,Math.PI*2.38,15,shell,.35)}
   else if(head==='tines')for(let i=-2;i<=2;i++)g.at(i*.052,-.11,0,Math.PI,0,i*.2).kite(.34-Math.abs(i)*.05,.024,.022,shell);
   else if(head==='disc')for(const s of[-1,1])g.at(s*.05,.0,0).ring(.09,.02,s>0?-1.25:1.9,s>0?1.25:4.4,8,shell,.2);
+  else if(head==='horns'){for(const k of[-1,1]){for(let i=0;i<3;i++)g.at(k*(.07+i*.035),.02+i*.02,-.01,0,0,k*(-.25-i*.32)).kite(-(.2-i*.05),.022,.02,i?trim:shell,.15)}g.ring(.11,.014,Math.PI*.15,Math.PI*.85,8,trim,.3)}
   else for(let i=0;i<3;i++)g.at(0,0,0,0,i*Math.PI/3,0).ring(.125,.009,-1.3,4.4,12,shell,.2);
   if(kind==='brute')g.at(0,0,-.02).ring(.205,.013,.3,Math.PI-.3,10,trim,.5);
   m(g,neck);
   const eg=new Geo().gem(.055,'#fff',1.35).build(),core=new T.Mesh(eg,glowMat(ember,1,false)),hl=halo(ember,.55,.75);neck.add(core,hl);
   const cr=new Geo();cr.at(0,1.24,.142*Math.max(1,fat*.93)).kite(.0,0,0,'#fff');const crack=new T.Mesh(shardGeo(.24,.05),glowMat(ember,.95));crack.position.set(.02,1.13,.148*fat);crack.rotation.z=.25;crack.rotation.x=.18;body.add(crack);
   const arm=()=>{const u=m(new Geo().lathe([[.02,0],[.045*fat,-.05],[.03,-.27],[.015,-.3]],6,shell)),l=m(new Geo().lathe([[.018,0],[.032,-.04],[.046*fat,-.2],[.02,-.29]],6,trim)),h=m(new Geo().box(.05,.075,.06,shell,.8));return{u,l,h}};
-  return{obj:R,body,skirts,neck,core,hl,crack,armR:arm(),armL:arm(),S,fat,ember}}
+  const out={obj:R,body,skirts,neck,core,hl,crack,armR:arm(),armL:arm(),S,fat,ember};if(wear)dressHusk(out,wear,shell,trim,ember);return out}
 const _d=V(0,0,0),_m=V(0,0,0),_dn=V(0,-1,0);
 export function reachArm(a,sh,hand,bend){ // two-bone arm, everything in the husk's own space
   _d.copy(hand).sub(sh);let D=Math.min(.585,Math.max(.12,_d.length()));_d.normalize();const h=_m.copy(sh).addScaledVector(_d,D),hc=h.clone(),up=Math.sqrt(Math.max(0,.09-(D/2)**2)),pole=bend.clone().addScaledVector(_d,-bend.dot(_d)).normalize(),el=sh.clone().addScaledVector(_d,D/2).addScaledVector(pole,up);
@@ -131,3 +196,39 @@ export function makeArena(id,quality=1){
   const hemi=new T.HemisphereLight(M.sky,M.gr,M.hi),sun=new T.DirectionalLight(M.sun,M.si);sun.position.set(-7,10,-15);const fill=new T.DirectionalLight(M.sky,.9);fill.position.set(6,5,12);G.add(hemi,sun,fill);
   sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,far:45});sun.shadow.bias=-.002;
   return{obj:G,obs,sun,M,rim}}
+
+// ---------- wearables: 20 pieces over 6 slots, drawn onto the husk's own body ----------
+export const WEAR={
+  shoulder:{n:'Shoulders',o:{none:'None',hookplate:'Hook pauldrons',spiked:'Spiked pauldrons',tiered:'Tiered mantlets',sickle:'Sickle guard'}},
+  back:{n:'Back',o:{none:'None',tatter:'Tattered cape',layered:'Layered cape',cloak:'Travel cloak'}},
+  head:{n:'Over the ember',o:{none:'None',hood:'Hood',veil:'Veil plate',halo:'Iron halo'}},
+  chest:{n:'Chest',o:{none:'None',rig:'Strap rig',plate:'Breastplate',ribs:'Rib cage',sash:'Sash'}},
+  waist:{n:'Waist',o:{none:'None',belt:'Pouch belt',tassets:'Tassets',drape:'Long drape'}},
+  arms:{n:'Arms',o:{none:'None',bracers:'Bracers',spikes:'Spiked gauntlets',wraps:'Cloth wraps'}}};
+export const WEAR_COUNT=Object.values(WEAR).reduce((n,s)=>n+Object.keys(s.o).length-1,0);
+export function dressHusk(h,w,shell,trim,ember){const f=h.fat,b=h.body,dark=new T.Color(trim).multiplyScalar(.7).getStyle(),add=(g,p=b)=>{const m=new T.Mesh(g.build(),shellMat);m.castShadow=true;p.add(m);return m};let g;
+  if(w.shoulder&&w.shoulder!=='none'){g=new Geo();for(const s of[-1,1]){const x=s*.21*f;
+    if(w.shoulder==='hookplate'){g.at(x,1.44,0,0,0,s*1.25).lathe([[0,0],[.09,.02],[.1,.05],[0,.07]],7,trim,{sz:.8});g.at(x+s*.06,1.5,0,0,0,s*-.4).kite(.12,.02,.02,shell)}
+    if(w.shoulder==='spiked'){g.at(x,1.43,0,0,0,s*1.2).lathe([[0,0],[.085,.015],[.08,.05],[0,.065]],6,dark,{sz:.85});for(let i=0;i<3;i++)g.at(x+s*.03,1.47+i*.002,(i-1)*.05,0,0,s*-.3).kite(-.13,.016,.016,trim)}
+    if(w.shoulder==='tiered')for(let i=0;i<3;i++)g.at(x+s*i*.025,1.45-i*.045,0,0,0,s*(1.1+i*.18)).lathe([[0,0],[.1-i*.012,.01],[.095-i*.012,.035],[0,.04]],7,i%2?shell:trim,{sz:.8});
+    if(w.shoulder==='sickle'&&s<0){g.at(x,1.45,0,0,0,-1.2).lathe([[0,0],[.1,.02],[.1,.06],[0,.07]],7,trim,{sz:.85});g.at(x-.05,1.52,0,0,0,.2).ring(.11,.012,.2,2.2,8,shell,.6)}}add(g)}
+  if(w.back&&w.back!=='none'){const G=new T.Group();G.position.set(0,1.42,-.12*f);b.add(G);g=new Geo();const n=w.back==='cloak'?7:5;
+    for(let i=0;i<n;i++){const a=(i/(n-1)-.5)*1.4,len=w.back==='tatter'?.9+(i%3)*.18:w.back==='layered'?1.05:1.15;g.at(Math.sin(a)*.16*f,0,-Math.abs(Math.sin(a))*.03,-.08,a*.5,0).kite(len,.12,.02,i%2?trim:dark,.08);if(w.back==='layered')g.at(Math.sin(a)*.15*f,-.05,.02,-.12,a*.5,0).kite(.55,.1,.02,shell,.1)}
+    if(w.back==='cloak')g.at(0,.02,.06).ring(.16*f,.02,Math.PI*.1,Math.PI*.9,8,trim,.2);add(g,G);h.cape=G}
+  if(w.head&&w.head!=='none'){g=new Geo();if(w.head==='hood'){for(let i=0;i<7;i++){const a=(i/6-.5)*2.6;g.at(Math.sin(a)*.13,.06,-Math.cos(a)*.1+.02,-.3*Math.cos(a)-.2,a,0).kite(.32,.07,.02,i%2?trim:dark,.25)}}
+    if(w.head==='veil')for(let i=-2;i<=2;i++)g.at(i*.04,.02,.13,0,0,0).kite(.24-Math.abs(i)*.03,.02,.01,shell,.1);
+    if(w.head==='halo'){g.at(0,.16,-.04,.35,0,0).ring(.15,.012,0,6.283,18,trim,0);for(let i=0;i<8;i++){const a=i/8*6.283;g.at(Math.cos(a)*.15,.16+Math.sin(a)*.15*Math.cos(.35),-.04-Math.sin(a)*.05).kite(-.05,.012,.01,shell)}}add(g,h.neck)}
+  if(w.chest&&w.chest!=='none'){g=new Geo();const z=.15*f;
+    if(w.chest==='rig'){for(const s of[-1,1])g.at(s*.06,1.22,z*.95,0,0,s*.35).box(.025,.34,.012,dark);for(let i=0;i<3;i++)g.at(-.08+i*.08,1.12,z*1.02).box(.05,.06,.03,trim)}
+    if(w.chest==='plate')g.at(0,1.26,z*.6,-.12,0,0).lathe([[.05,-.12],[.17*f,-.06],[.18*f,.05],[.1,.13],[0,.14]],8,trim,{sz:.45,arc:.5,off:0});
+    if(w.chest==='ribs')for(let i=0;i<4;i++)g.at(0,1.32-i*.06,0,Math.PI/2,0,0).ring(.17*f,.008,Math.PI*.15,Math.PI*.85,8,shell,.4);
+    if(w.chest==='sash')g.at(0,1.2,z*.9,0,0,.7).box(.06,.5,.015,trim);add(g)}
+  if(w.waist&&w.waist!=='none'){g=new Geo();if(w.waist==='belt'){g.at(0,1.0,0).lathe([[.15*f,-.02],[.16*f,0],[.15*f,.02]],10,dark,{sz:.75});for(let i=0;i<4;i++){const a=(i/3-.5)*1.6;g.at(Math.sin(a)*.16*f,.98,Math.cos(a)*.12).box(.045,.05,.03,trim)}}
+    if(w.waist==='tassets')for(let i=0;i<4;i++){const a=(i/3-.5)*1.5;g.at(Math.sin(a)*.15*f,1.0,Math.cos(a)*.12,-.25,a,0).kite(.32,.06,.02,i%2?shell:trim,.1)}
+    if(w.waist==='drape')for(const s of[0,Math.PI])g.at(0,1.0,Math.cos(s)*.13,s?.12:-.12,s,0).kite(.95,.09,.015,trim,.05);add(g)}
+  if(w.arms&&w.arms!=='none')for(const a of[h.armR,h.armL]){g=new Geo();if(w.arms==='wraps')for(let i=0;i<5;i++)g.at(0,-.07-i*.035,0,.3,i,0).lathe([[.033*f,-.012],[.044*f,0],[.033*f,.012]],6,i%2?shell:dark);else g.at(0,-.15,0).lathe([[.034*f,-.07],[.05*f,-.02],[.05*f,.04],[.036*f,.07]],7,dark);if(w.arms==='spikes')for(let i=0;i<3;i++)g.at(0,-.2+i*.04,-.045*f,Math.PI/2+.4,0,0).kite(.07,.012,.012,trim);add(g,a.l)}}
+// Four horned crimson bots, ready to drop into a squad
+export const LOOKS={plain:{n:'Plain husk'},vharok:{n:'Vharok',shell:'#2a1d22',trim:'#9a1626',ember:'#ff3b2e',head:'horns',wear:{shoulder:'spiked',back:'tatter',chest:'ribs',waist:'tassets',arms:'spikes'}},
+  skelda:{n:'Skelda',shell:'#2a1d22',trim:'#b3202e',ember:'#ff4a3a',head:'horns',wear:{shoulder:'hookplate',back:'layered',head:'veil',chest:'plate',waist:'drape',arms:'bracers'}},
+  morrun:{n:'Morrun',shell:'#3a1a20',trim:'#14090c',ember:'#ff2a2a',head:'horns',wear:{shoulder:'tiered',back:'cloak',head:'hood',chest:'rig',waist:'belt',arms:'bracers'}},
+  ixxet:{n:'Ixxet',shell:'#1d1418',trim:'#c42838',ember:'#ff6040',head:'horns',wear:{shoulder:'sickle',back:'tatter',head:'halo',chest:'sash',waist:'tassets',arms:'spikes'}}};

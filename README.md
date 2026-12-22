@@ -16,6 +16,10 @@ To run it on a computer: `python3 -m http.server` in this folder, then open http
 |---|---|
 | Fighting, blocking, parrying, orb deflecting | Tested in a browser |
 | Six blade builds, bench, split and join | Tested in a browser and an emulated Quest 2 |
+| Hilt parts: 10 slots, 20 variants each | Tested in a browser |
+| 200 crystals (20 families, 10 cuts) | Tested in a browser |
+| Coupler: any build joins or splits | Tested in a browser |
+| 20 armor pieces, horn crown, 4 crimson bots (Vharok, Skelda, Morrun, Ixxet) | Tested in a browser |
 | Shove, hold and throw, leap, dash | Tested in a browser |
 | Bots: 3 bodies, 5 skill levels, 6 tempers, squads | Tested in a browser |
 | Duel, Survival, Squad battle, Training; 3 arenas | Tested in a browser |

@@ -8,6 +8,8 @@ ok('resting blade does no damage',C.cutDamage(.5)===0&&C.cutDamage(9)>C.cutDamag
 let w=new C.Weapon('twin');w.toggle(0);ok('joined: both ends light together, one hand',w.lit[1]&&w.hand(1)==='main');
 ok('split works once',w.split()&&!w.split()&&w.hand(1)==='off');w.toggle(1);ok('halves switch independently',w.lit[0]&&!w.lit[1]);
 ok('join needs hilts close',!w.join(.9)&&w.join(.2)&&w.lit[1]);ok('single cannot split',!new C.Weapon('single').split());
+{const q=new C.Weapon('curved',true);ok('coupler gives any build two blades, joined',q.count===2&&q.joined&&q.split()&&q.hand(1)==='off'&&q.join(.1))}
+{const q=new C.Weapon('pair',true);ok('coupled pair starts apart and can join',q.separate&&q.join(.1)&&q.joined)}
 function duel(a,b,seed){const r=C.rng(seed),A=[new C.Brain('duelist',a,'balanced',r),new C.Brain('duelist',b,'balanced',r)],hp=[100,100];let d=5;
  for(let i=0;i<9000&&hp[0]>0&&hp[1]>0;i++){const ord=r()<.5?[0,1]:[1,0];for(const k of ord){const me=A[k],o=A[1-k],was=me.act,wt=me.t;
   const m=me.step(1/60,{dist:d,reach:1.6,threat:(o.act==='windup'&&d<2.4)||o.act==='strike',open:o.act==='recover'||o.act==='flinch',hp:hp[k]/100,mayAttack:true});d=Math.max(.8,d-m.fwd*2.6/60);

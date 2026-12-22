@@ -29,14 +29,15 @@ export const FORMS={
   broad:{n:'Broadblade',blades:1,speed:.74,dmg:1.55,len:1.14}};
 // Joined or split is a real state: it decides how many weapons exist and which hand owns which.
 export class Weapon{
-  constructor(form){this.form=form;this.joined=form==='twin';this.lit=[false,false]}
-  get count(){return FORMS[this.form].blades}
+  // a coupler lets any build carry two blades that lock end to end or come apart
+  constructor(form,coupler=false){this.form=form;this.coupler=coupler;this.joinable=form==='twin'||coupler;this.joined=form==='twin'||coupler&&form!=='pair';this.lit=[false,false]}
+  get count(){return this.coupler?2:FORMS[this.form].blades}
   get separate(){return this.count===2&&!this.joined}
   hand(i){return i===1&&this.separate?'off':'main'}
   toggle(i){const on=!this.lit[i];if(this.joined)this.lit=[on,on];else this.lit[i]=on;if(this.count===1)this.lit[1]=false;return on}
   setAll(on){this.lit=[on,on&&this.count===2]}
-  split(){if(this.form!=='twin'||!this.joined)return false;this.joined=false;return true}
-  join(gap,max=.35){if(this.form!=='twin'||this.joined||gap>max)return false;this.joined=true;const on=this.lit[0]||this.lit[1];this.lit=[on,on];return true}
+  split(){if(!this.joinable||!this.joined)return false;this.joined=false;return true}
+  join(gap,max=.35){if(!this.joinable||this.joined||gap>max)return false;this.joined=true;const on=this.lit[0]||this.lit[1];this.lit=[on,on];return true}
 }
 export const SKILLS=[
   {n:'Beginner',react:.6,guard:.12,windup:.85,rest:1.7,dmg:.55},
