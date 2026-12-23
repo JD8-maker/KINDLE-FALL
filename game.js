@@ -1,4 +1,5 @@
-import * as X from './gfx.js';import * as C from './core.js';import * as A from './audio.js';
+import * as X from './gfx.js';import * as C from './core.js';import * as A from './audio.js';import * as RM from './maps.js';
+Object.assign(X.MAPS,RM.MAPS);
 const T=X.T,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),$=i=>document.getElementById(i),{clamp,lerp}=C,rnd=(a,b)=>a+Math.random()*(b-a);
 const touch=matchMedia('(pointer:coarse)').matches;
 // ---------- save data: this browser only, no network ----------
@@ -15,7 +16,7 @@ A.vol.sfx=D.set.sfx;A.vol.music=D.set.music;
 const R=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,touch?1.5:2));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;R.shadowMap.enabled=true;R.xr.enabled=true;R.xr.setFoveation?.(1);
 const S=new T.Scene(),cam=new T.PerspectiveCamera(72,1,.04,260),rig=new T.Group();rig.add(cam);S.add(rig);
 let vw=1,vh=1;const size=()=>{if(R.xr.isPresenting)return;vw=innerWidth;vh=innerHeight;R.setSize(vw,vh,false);cam.aspect=vw/vh;cam.fov=vw<vh?84:70;cam.updateProjectionMatrix()};addEventListener('resize',size);
-let arena,mapId;function setMap(id){if(mapId===id)return;if(arena){S.remove(arena.obj);arena.obj.traverse(o=>{o.geometry?.dispose()})}mapId=id;arena=X.makeArena(id);S.add(arena.obj);const M=arena.M;S.fog=new T.Fog(M.fog,...M.fd);arena.sun.castShadow=!R.xr.isPresenting;props()}
+let arena,mapId;function setMap(id){if(mapId===id)return;if(arena){S.remove(arena.obj);arena.obj.traverse(o=>{o.geometry?.dispose()})}mapId=id;arena=RM.MAPS[id]?RM.makeArena(id,R):X.makeArena(id);S.add(arena.obj);const M=arena.M;S.fog=new T.Fog(M.fog,...M.fd);S.environment=arena.env||null;S.environmentIntensity=arena.real?.55:1;R.toneMappingExposure=arena.real?1:1.12;arena.sun.castShadow=!R.xr.isPresenting;props()}
 // ---------- particles ----------
 const PN=260,parts=[],pm=new T.InstancedMesh(new T.TetrahedronGeometry(1),new T.MeshBasicMaterial({fog:false}),PN);pm.frustumCulled=false;pm.instanceColor=new T.InstancedBufferAttribute(new Float32Array(PN*3),3);S.add(pm);for(let i=0;i<PN;i++)parts.push({p:V(),v:V(),l:0,s:0,g:0,r:0});let pi=0;const M4=new T.Matrix4(),Q=new T.Quaternion(),col=new T.Color();
 function emit(n,p,c,sp,s,life=.5,g=6,dir,shade=0){for(let i=0;i<n;i++){const k=pi=(pi+1)%PN,q=parts[k];q.p.copy(p);q.v.set(rnd(-1,1),rnd(-.6,1.2),rnd(-1,1)).multiplyScalar(sp*rnd(.3,1));if(dir)q.v.addScaledVector(dir,sp*.8);q.l=q.m=life*rnd(.6,1.3);q.s=s*rnd(.5,1.4);q.g=g;q.r=rnd(3,16);col.set(c).multiplyScalar(1-shade*Math.random());pm.setColorAt(k,col)}pm.instanceColor.needsUpdate=true}
@@ -302,7 +303,7 @@ export function tick(dt){G.t+=dt;const xr=R.xr.isPresenting,fight=G.on;if(xr){ri
   if(live){for(const h of[...husks])if(h.alive)h.step(dt);for(let i=husks.length-1;i>=0;i--)if(!husks[i].alive)husks.splice(i,1);stepOrbs(dt);stepJars(dt);if(!G.mode){const a=husks.some(h=>h.team==='mine'),b=husks.some(h=>h.team==='foe');if(!a||!b)if((attract.t=(attract.t||0)+dt)>1.6){attract.t=0;attract()}}}
   const vis=G.on||xr&&!!G.mode;P.blades.forEach(b=>{b.obj.visible=vis;b.trail.visible=G.on});gloves.forEach(g=>g.obj.visible=vis||xr);if(P.blades[0]){if(xr)vrHands();else if(G.on)flatHands(dt);if(G.on||xr)P.blades.forEach((b,i)=>{b.after(dt);A.hum(i,b.on&&G.on,b.speed)});else P.blades.forEach((b,i)=>A.hum(i,false))}
   if(live){for(const h of husks)for(const b of h.blades)b.after(dt);collide(dt)}
-  stepParts(dt);for(const r of rings)if(r.l>0){r.l-=dt;r.m.position.addScaledVector(r.v,dt);r.m.scale.setScalar(.3+(.45-r.l)*4.5);r.m.material.opacity=Math.max(0,r.l*1.6);r.m.visible=r.l>0}
+  arena.update?.(dt,cam.getWorldPosition(_t));stepParts(dt);for(const r of rings)if(r.l>0){r.l-=dt;r.m.position.addScaledVector(r.v,dt);r.m.scale.setScalar(.3+(.45-r.l)*4.5);r.m.material.opacity=Math.max(0,r.l*1.6);r.m.visible=r.l>0}
   cam.getWorldPosition(_t);A.listen(_t.x,_t.z,xr?headYaw():P.yaw);hud(dt)}
 let hv=0;function hud(){hv=lerp(hv,P.hp,.15);$('hp').style.width=hv+'%';$('br').style.width=P.breath+'%';const h=$('hurt');if(+h.style.opacity>.01)h.style.opacity=h.style.opacity*.94;else h.style.opacity=0;const t=P.lock?.alive&&G.on&&!R.xr.isPresenting?P.lock:null,m=$('mark');if(t){const v=V(t.pos.x,t.pos.y+t.h+.28,t.pos.z).project(cam);if(v.z<1){m.style.display='block';m.style.transform=`translate(${(v.x+1)/2*vw}px,${(1-v.y)/2*vh}px)`;m.firstElementChild.style.width=t.hp/t.max*100+'%'}else m.style.display='none'}else m.style.display='none'}
 // ---------- go ----------

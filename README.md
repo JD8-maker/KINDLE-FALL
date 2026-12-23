@@ -8,7 +8,7 @@ To run it on a computer: `python3 -m http.server` in this folder, then open http
 
 ## Files
 - `core.js` rules: hits, damage, splitting and joining, bot thinking, waves. No graphics, so it can be tested alone.
-- `gfx.js` models and arenas. `audio.js` sound. `game.js` player, controls, menus, matches.
+- `gfx.js` models and the 3 stylized arenas. `maps.js` the 6 realistic arenas, with generated textures and skies. `audio.js` sound. `game.js` player, controls, menus, matches.
 - `tests/core.test.mjs`: run `node tests/core.test.mjs`.
 
 ## Status
@@ -22,7 +22,7 @@ To run it on a computer: `python3 -m http.server` in this folder, then open http
 | 20 armor pieces, horn crown, 4 crimson bots (Vharok, Skelda, Morrun, Ixxet) | Tested in a browser |
 | Shove, hold and throw, leap, dash | Tested in a browser |
 | Bots: 3 bodies, 5 skill levels, 6 tempers, squads | Tested in a browser |
-| Duel, Survival, Squad battle, Training; 3 arenas | Tested in a browser |
+| Duel, Survival, Squad battle, Training; 9 arenas (3 stylized, 6 realistic) | Tested in a browser |
 | VR with two controllers | Emulated Quest 2 only |
 | VR bare hands | Emulated Quest 2 only |
 | VR prop mode (one controller, one bare hand) | Built, not tested together. Needs the headset browser to report both at once |
