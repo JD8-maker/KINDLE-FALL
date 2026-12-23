@@ -30,3 +30,14 @@ To run it on a computer: `python3 -m http.server` in this folder, then open http
 | Guns and weapon workshop, neutral team, bot names and gear, progression | Not started |
 
 Saves stay in the browser that made them.
+
+## Town and space update
+| Feature | State |
+|---|---|
+| Male / female husk pick on first launch | Done (changeable under Your husk) |
+| Guns: 3 blasters, reload (V or Gun button; VR: main stick press) | Done, basic |
+| Town with food, armor and weapon shops, sparks currency | Done, basic |
+| Roaming NPCs: villagers, guards, raiders | Done, basic |
+| Ship: manual climb, steering between 6 planets, landing | Done, basic (landing glide is automatic) |
+| Your place with placeable furniture | Done, basic |
+| Online multiplayer, invites, ground vehicles | Not built (online needs a server) |

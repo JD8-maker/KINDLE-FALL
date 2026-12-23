@@ -131,14 +131,15 @@ export function makeBlade(d,which,lenMul=1){ // origin in the fist, +y toward th
 export const HEADS={ring:'Broken ring',tines:'Tines',disc:'Split disc',cage:'Cage',horns:'Horn crown'};
 export const SHELLS={bone:'#e9dcc8',plum:'#6a3850',slate:'#56647a',moss:'#6c7a4c',coal:'#3a3340',clay:'#b56a4a',salt:'#f3f1ee',char:'#2a1d22',crimson:'#7a1622'};
 // A husk: hollow porcelain, no legs, no face. A loose ember floats where the head should be.
-export function makeHusk({kind='duelist',shell='#e9dcc8',ember='#ff7a2e',head='ring',trim,wear}){
+export function makeHusk({kind='duelist',shell='#e9dcc8',ember='#ff7a2e',head='ring',trim,wear,sex}){
   const R=new T.Group(),body=new T.Group();R.add(body);trim=trim||new T.Color(shell).multiplyScalar(.42).getStyle();const S=kind==='brute'?1.32:1;body.scale.setScalar(S);
   const m=(g,p=body,mat=shellMat)=>{const o=new T.Mesh(g.build(),mat);o.castShadow=true;p.add(o);return o};
-  let g=new Geo();const fat=kind==='brute'?1.25:kind==='caster'?.85:1;
-  g.lathe([[.05,.92],[.12*fat,.98],[.135*fat,1.08],[.2*fat,1.27],[.215*fat,1.36],[.13*fat,1.45],[.06,1.47]],9,shell,{sz:.68});
+  let g=new Geo();const fem=sex==='female',fat=(kind==='brute'?1.25:kind==='caster'?.85:1)*(fem?.88:sex==='male'?1.08:1);
+  g.lathe(fem?[[.06,.9],[.17*fat,.98],[.105*fat,1.1],[.2*fat,1.27],[.19*fat,1.36],[.11*fat,1.45],[.055,1.47]]:[[.05,.92],[.12*fat,.98],[.14*fat,1.08],[.21*fat,1.27],[.235*fat,1.37],[.14*fat,1.45],[.065,1.47]],9,shell,{sz:.68});
   g.at(0,1.0,0).lathe([[.13*fat,-.02],[.155*fat,0],[.14*fat,.035]],9,trim,{sz:.72});
   for(const s of[-1,1]){const n=kind==='brute'?3:kind==='caster'?1:2;for(let i=0;i<n;i++)g.at(s*(.2*fat+i*.045),1.42-i*.055,0,0,0,s*(1.05+i*.28)).kite(.2+.04*fat,.075,.07,i%2?trim:shell)}
   if(kind==='caster')for(let i=-2;i<=2;i++)g.at(i*.085,1.4,-.13,-2.6,0,i*-.28).kite(.42-Math.abs(i)*.07,.03,.025,trim);
+  if(fem)for(let i=-2;i<=2;i++)g.at(i*.05,1.66,-.1,-2.9,0,i*-.16).kite(.5-Math.abs(i)*.05,.035,.02,trim);
   g.at();m(g);
   const skirts=[0,1].map(k=>{const G=new T.Group(),q=new Geo();G.position.y=.98;const n=k?6:7;for(let i=0;i<n;i++){const a=(i+k*.5)/n*Math.PI*2;q.at(Math.sin(a)*.1*fat,.02,Math.cos(a)*.085,-.2-(k?.12:.0),a,0,1).kite(k?.62+(i%3)*.07:.82+(i%2)*.1,k?.085:.075,.025,k?shell:trim,.35)}
     // plates lean outward from the waist
